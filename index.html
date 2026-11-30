@@ -1,0 +1,2686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>SANAGALAS | Connecting Talent, Education & Opportunity</title>
+    <style>
+        /* Force remove Netlify badge & overlays */
+        #netlify-badge,
+        iframe[src*="netlify"],
+        .netlify-badge,
+        div[id*="netlify-identity"] {
+            display: none !important;
+            visibility: hidden !important;
+            opacity: 0 !important;
+            pointer-events: none !important;
+        }
+
+        :root {
+            --bg-cream: #f4f3ee;
+            --dark-bg: #121212;
+            --text-dark: #121212;
+            --text-muted: #555555;
+            --border-color: #e0ded6;
+            --card-bg: #eae8df;
+            --badge-bg: #e4e2d8;
+            --header-height: 56px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        section[id],
+        div[id] {
+            scroll-margin-top: var(--header-height);
+        }
+
+        body {
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- Smooth In & Out Scroll Animations for All Sections --- */
+        .scroll-anim {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
+            backface-visibility: hidden;
+        }
+
+        .scroll-anim.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .scroll-anim.is-out-above {
+            opacity: 0;
+            transform: translateY(-40px);
+        }
+
+        .scroll-anim.is-out-below {
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        /* Desktop-only enhanced distinct in & out transforms */
+        @media (min-width: 1025px) {
+            .anim-hero {
+                transform: translateY(-60px) scale(0.95);
+            }
+            .anim-hero.is-visible {
+                transform: translateY(0) scale(1);
+            }
+            .anim-hero.is-out-above {
+                transform: translateY(-60px) scale(0.95);
+            }
+            .anim-hero.is-out-below {
+                transform: translateY(60px) scale(0.95);
+            }
+
+            .anim-about {
+                transform: translateY(70px) scale(0.96);
+            }
+            .anim-about.is-visible {
+                transform: translateY(0) scale(1);
+            }
+            .anim-about.is-out-above {
+                transform: translateY(-70px) scale(0.96);
+            }
+            .anim-about.is-out-below {
+                transform: translateY(70px) scale(0.96);
+            }
+
+            .anim-services {
+                transform: translateX(-50px) rotate(-1deg);
+            }
+            .anim-services.is-visible {
+                transform: translateX(0) rotate(0deg);
+            }
+            .anim-services.is-out-above {
+                transform: translateX(50px) rotate(1deg);
+            }
+            .anim-services.is-out-below {
+                transform: translateX(-50px) rotate(-1deg);
+            }
+
+            .anim-clients {
+                transform: perspective(1000px) rotateY(15deg) scale(0.95);
+            }
+            .anim-clients.is-visible {
+                transform: perspective(1000px) rotateY(0deg) scale(1);
+            }
+            .anim-clients.is-out-above {
+                transform: perspective(1000px) rotateY(-15deg) scale(0.95);
+            }
+            .anim-clients.is-out-below {
+                transform: perspective(1000px) rotateY(15deg) scale(0.95);
+            }
+
+            .anim-testimonials {
+                transform: perspective(1000px) rotateX(-15deg) translateY(-30px);
+            }
+            .anim-testimonials.is-visible {
+                transform: perspective(1000px) rotateX(0deg) translateY(0);
+            }
+            .anim-testimonials.is-out-above {
+                transform: perspective(1000px) rotateX(15deg) translateY(-30px);
+            }
+            .anim-testimonials.is-out-below {
+                transform: perspective(1000px) rotateX(-15deg) translateY(30px);
+            }
+
+            .anim-team {
+                transform: skewX(-5deg) translateX(50px);
+            }
+            .anim-team.is-visible {
+                transform: skewX(0deg) translateX(0);
+            }
+            .anim-team.is-out-above {
+                transform: skewX(5deg) translateX(-50px);
+            }
+            .anim-team.is-out-below {
+                transform: skewX(-5deg) translateX(50px);
+            }
+
+            .anim-faq, .anim-contact {
+                transform: scale(0.92) translateY(40px);
+            }
+            .anim-faq.is-visible, .anim-contact.is-visible {
+                transform: scale(1) translateY(0);
+            }
+            .anim-faq.is-out-above, .anim-contact.is-out-above {
+                transform: scale(0.92) translateY(-40px);
+            }
+            .anim-faq.is-out-below, .anim-contact.is-out-below {
+                transform: scale(0.92) translateY(40px);
+            }
+        }
+
+        /* --- Global Button Micro-Interactions --- */
+        a, button, .client-card, .testimony-card-unit, .story-card, .service-card {
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.2s ease, opacity 0.2s ease;
+        }
+
+        a:active, button:active, .client-card:active, .testimony-card-unit:active {
+            transform: scale(0.95) translateY(3px) !important;
+        }
+
+        /* --- Intro Video Splash Screen --- */
+        .intro-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 99999;
+            overflow: hidden;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .intro-overlay.is-hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .intro-overlay video {
+            max-width: 95%;
+            max-height: 90%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            margin: auto;
+            display: block;
+            background-color: #ffffff;
+            transform: translateX(-16px);
+        }
+
+        .skip-intro-btn {
+            position: absolute;
+            bottom: calc(5rem + env(safe-area-inset-bottom, 20px));
+            right: calc(2rem + env(safe-area-inset-right, 16px));
+            background: rgba(18, 18, 18, 0.9);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 0.65rem 1.3rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            z-index: 100000;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
+            white-space: nowrap;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        .skip-intro-btn:hover {
+            background: #000000;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 480px) {
+            .intro-overlay video {
+                transform: translateX(-10px);
+            }
+
+            .skip-intro-btn {
+                right: calc(1.5rem + env(safe-area-inset-right, 12px));
+                bottom: calc(5rem + env(safe-area-inset-bottom, 24px));
+                padding: 0.6rem 1.15rem;
+                font-size: 0.85rem;
+            }
+        }
+
+        /* --- Header & Navigation --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.6rem 5%;
+            border-bottom: 1px solid var(--border-color);
+            background-color: var(--bg-cream);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        header.scrolled {
+            border-bottom-color: transparent;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-badge {
+            background: #121212;
+            color: #fff;
+            padding: 0.3rem 0.5rem;
+            border-radius: 6px;
+            font-weight: 900;
+            font-size: 0.95rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        header .logo-badge {
+            padding: 0;
+            background: transparent;
+            border-radius: 0;
+        }
+
+        header .logo-badge img {
+            display: block;
+            width: 44px;
+            height: 44px;
+            object-fit: contain;
+        }
+
+        .header-brand-name {
+            color: var(--text-dark);
+            font-size: 0.95rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 0.85rem;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.2s ease, opacity 0.2s ease;
+        }
+
+        nav a:hover {
+            opacity: 0.7;
+        }
+
+        nav a.active-link {
+            font-weight: 700;
+            color: #000;
+            opacity: 1;
+        }
+
+        nav a.active-link::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 100%;
+            height: 2px;
+            background-color: var(--text-dark);
+            border-radius: 1px;
+        }
+
+        .cta-btn {
+            background: #121212;
+            color: #fff;
+            padding: 0.45rem 0.9rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        .cta-btn:hover {
+            opacity: 0.85;
+            transform: translateY(-1px);
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 24px;
+            height: 18px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            z-index: 102;
+        }
+
+        .menu-toggle span {
+            display: block;
+            width: 100%;
+            height: 2px;
+            background-color: var(--text-dark);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .menu-toggle.is-active span:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+        }
+
+        .menu-toggle.is-active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-toggle.is-active span:nth-child(3) {
+            transform: translateY(-8px) rotate(-45deg);
+        }
+
+        .menu-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(2px);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+            z-index: 99;
+        }
+
+        .menu-backdrop.is-active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .whatsapp-btn {
+            background: #25d366;
+            color: #fff;
+            padding: 0.75rem 1.2rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        .whatsapp-btn:hover {
+            background: #1da851;
+            transform: translateY(-1px);
+        }
+
+        .hero {
+            background-color: var(--dark-bg);
+            color: #ffffff;
+            padding: 5rem 5% 4rem 5%;
+        }
+
+        .hero-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .tagline {
+            font-size: 0.8rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: #aaaaaa;
+            margin-bottom: 1.2rem;
+            font-weight: 600;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            line-height: 1.05;
+            letter-spacing: -0.03em;
+            margin-bottom: 1.5rem;
+            max-width: 900px;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: #cccccc;
+            max-width: 700px;
+            margin-bottom: 2rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .hero-cta-btn {
+            background: #ffffff;
+            color: var(--dark-bg);
+            padding: 0.6rem 1.1rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        .hero-cta-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        .hero-outline-btn {
+            background: transparent;
+            color: #ffffff;
+            padding: 0.6rem 1.1rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: 1px solid #555555;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: all 0.2s ease;
+        }
+
+        .hero-outline-btn:hover {
+            border-color: #ffffff;
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-1px);
+        }
+
+        .section {
+            padding: 5rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .section-header {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: #777;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .story-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .story-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .story-card span {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #777;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .story-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.02em;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .clients-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 2.5rem;
+        }
+
+        .client-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            overflow: hidden;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+            position: relative;
+        }
+
+        .client-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+            border-color: #bbb;
+        }
+
+        .client-banner-container {
+            width: 100%;
+            height: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            background-color: #ffffff;
+            border-bottom: 1px solid var(--border-color);
+            overflow: hidden;
+        }
+
+        .client-banner-container.dark-box {
+            background-color: #121212;
+        }
+
+        .client-banner-img {
+            max-width: 82%;
+            max-height: 85px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .client-info-wrapper {
+            padding: 1.25rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            position: relative;
+        }
+
+        .client-meta {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .client-meta h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            color: var(--text-dark);
+            margin-bottom: 0.15rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .client-meta p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .client-redirect-arrow {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            transition: transform 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .client-card:hover .client-redirect-arrow {
+            transform: translate(2px, -2px);
+        }
+
+        .explore-clients-btn-wrapper {
+            margin-top: 3.5rem;
+            display: flex;
+            justify-content: center;
+        }
+
+        .explore-clients-btn {
+            background: var(--dark-bg);
+            color: #ffffff;
+            padding: 0.95rem 2.2rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.14);
+            transition: transform 0.25s ease, background-color 0.2s ease, box-shadow 0.25s ease;
+        }
+
+        .explore-clients-btn:hover {
+            background-color: #2a2a2a;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.22);
+        }
+
+        .clients-page-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: var(--bg-cream);
+            z-index: 10000;
+            overflow-y: auto;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.3s;
+            padding: 3rem 5% 5rem 5%;
+        }
+
+        .clients-page-overlay.is-active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .clients-page-container {
+            max-width: 1250px;
+            margin: 0 auto;
+        }
+
+        .clients-page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .clients-page-back-btn {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            color: var(--text-dark);
+            padding: 0.65rem 1.25rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .clients-page-back-btn:hover {
+            background: var(--dark-bg);
+            color: #fff;
+            border-color: var(--dark-bg);
+        }
+
+        /* Testimonials Gallery */
+        .testimonials-gallery-wrapper {
+            margin-top: 2.5rem;
+        }
+
+        .testimonials-gallery-intro {
+            font-size: 1.05rem;
+            color: var(--text-dark);
+            font-weight: 500;
+            max-width: 850px;
+            line-height: 1.6;
+            margin-bottom: 1.75rem;
+        }
+
+        .testimonials-images-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .testimony-card-unit {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .testimony-card-unit:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .testimony-img-container {
+            background: #ffffff;
+            width: 100%;
+            height: 320px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.85rem;
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+            cursor: zoom-in;
+        }
+
+        .testimony-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            border-radius: 4px;
+            transition: transform 0.25s ease;
+        }
+
+        .testimony-img-container:hover img {
+            transform: scale(1.02);
+        }
+
+        .testimony-caption-box {
+            padding: 1rem 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .testimony-caption-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            letter-spacing: -0.01em;
+        }
+
+        .testimony-caption-date {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+        }
+
+        /* Google Review Dedicated Card Styling */
+        .google-review-card {
+            border: 1.5px solid #4285f4;
+            background: #ffffff;
+            cursor: pointer;
+        }
+
+        .google-review-preview {
+            background: linear-gradient(180deg, #f8fafd 0%, #ffffff 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 1.5rem;
+            height: 320px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .google-badge-header {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .google-icon-svg {
+            width: 32px;
+            height: 32px;
+        }
+
+        .google-review-stars {
+            color: #fbbc04;
+            font-size: 1.35rem;
+            letter-spacing: 2px;
+            margin-bottom: 0.75rem;
+        }
+
+        .google-review-text {
+            font-size: 0.95rem;
+            color: #333333;
+            font-style: italic;
+            line-height: 1.5;
+            margin-bottom: 1.25rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 4;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .google-review-link-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: #1a73e8;
+            color: #ffffff;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .google-review-link-cta:hover {
+            background-color: #1557b0;
+            transform: translateY(-1px);
+        }
+
+        /* Testimonial Zoom Modal */
+        .img-preview-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(18, 18, 18, 0.88);
+            backdrop-filter: blur(8px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10001;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+            padding: 2rem;
+            cursor: zoom-out;
+        }
+
+        .img-preview-modal.is-visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .img-preview-content {
+            position: relative;
+            max-width: 92vw;
+            max-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: default;
+        }
+
+        .img-preview-content img {
+            max-width: 100%;
+            max-height: 82vh;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+            transform: scale(0.96);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .img-preview-modal.is-visible .img-preview-content img {
+            transform: scale(1);
+        }
+
+        .img-preview-caption {
+            color: #f4f3ee;
+            font-size: 0.95rem;
+            margin-top: 1rem;
+            font-weight: 600;
+            text-align: center;
+            letter-spacing: 0.02em;
+        }
+
+        .img-preview-close-btn {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.5rem;
+            line-height: 1;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+            z-index: 10;
+        }
+
+        .img-preview-close-btn:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+            transform: rotate(90deg);
+        }
+
+        .founder-box {
+            background: var(--card-bg);
+            padding: 3rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            margin-top: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .founder-photo {
+            width: 200px;
+            height: 200px;
+            flex: 0 0 200px;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 50%;
+        }
+
+        .founder-details {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1.25rem;
+        }
+
+        @media (max-width: 600px) {
+            .founder-box {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 2rem;
+            }
+
+            .founder-photo {
+                width: 160px;
+                height: 160px;
+                flex-basis: 160px;
+                align-self: center;
+            }
+
+            .testimony-img-container,
+            .google-review-preview {
+                height: 280px;
+            }
+        }
+
+        .faq-search-wrapper {
+            margin-top: 2rem;
+            position: relative;
+            max-width: 500px;
+        }
+
+        .faq-search-input {
+            width: 100%;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-dark);
+            padding: 0.85rem 1.2rem 0.85rem 2.85rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .faq-search-input:focus {
+            border-color: var(--text-dark);
+            background-color: #fff;
+        }
+
+        .faq-search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 16px;
+            fill: #777;
+            pointer-events: none;
+        }
+
+        .faq-list {
+            margin-top: 2rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .faq-item {
+            border-bottom: 1px solid var(--border-color);
+            transition: opacity 0.2s ease;
+        }
+
+        .faq-item.is-hidden {
+            display: none;
+        }
+
+        .faq-empty-state {
+            display: none;
+            padding: 3rem 0;
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        .faq-empty-state.is-visible {
+            display: block;
+        }
+
+        .faq-question {
+            width: 100%;
+            background: transparent;
+            border: none;
+            outline: none;
+            text-align: left;
+            padding: 1.6rem 0;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            transition: color 0.2s ease;
+        }
+
+        .faq-question:hover {
+            color: #555;
+        }
+
+        .faq-icon {
+            font-size: 1.5rem;
+            font-weight: 300;
+            line-height: 1;
+            transition: transform 0.3s ease;
+            user-select: none;
+            flex-shrink: 0;
+        }
+
+        .faq-item.is-open .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .faq-answer p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            line-height: 1.7;
+            padding-bottom: 1.5rem;
+            max-width: 850px;
+        }
+
+        .form-section {
+            background: var(--dark-bg);
+            color: #fff;
+            padding: 5rem 5%;
+            margin-top: 4rem;
+        }
+
+        .form-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contact-cta-wrapper {
+            margin-top: 2.5rem;
+            display: flex;
+            gap: 1.25rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .registration-form-btn {
+            background: #ffffff;
+            color: var(--dark-bg);
+            padding: 0.75rem 1.4rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border: none;
+            cursor: pointer;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        .registration-form-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        /* --- Minimalist Clean Footer --- */
+        footer.clean-minimal-footer {
+            background-color: #0c1220;
+            color: #ffffff;
+            padding: 2.5rem 5% 2rem 5%;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .footer-inner-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .footer-top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .footer-clean-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: #ffffff;
+        }
+
+        .footer-clean-brand img {
+            width: 32px;
+            height: 32px;
+            object-fit: contain;
+            border-radius: 4px;
+        }
+
+        .footer-clean-brand span {
+            font-size: 1.2rem;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+        }
+
+        .footer-social-icons {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        .footer-social-icons a {
+            color: #cfd3dc;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+
+        .footer-social-icons a:hover {
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        .footer-social-icons svg {
+            width: 22px;
+            height: 22px;
+            fill: currentColor;
+        }
+
+        .footer-clean-divider {
+            width: 100%;
+            height: 1px;
+            background-color: rgba(255, 255, 255, 0.12);
+        }
+
+        .footer-bottom-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            font-size: 0.85rem;
+            color: #8b92a5;
+        }
+
+        .footer-nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.75rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-nav-links a {
+            color: #b0b6c6;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.2s ease;
+        }
+
+        .footer-nav-links a:hover {
+            color: #ffffff;
+        }
+
+        /* --- Floating Actions --- */
+        .floating-actions-container {
+            position: fixed;
+            bottom: calc(6.75rem + env(safe-area-inset-bottom, 0px));
+            right: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            z-index: 998;
+        }
+
+        .back-to-top-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background-color: var(--dark-bg);
+            color: #ffffff;
+            border: 1px solid #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(12px);
+            transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease, background-color 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .back-to-top-btn.is-visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .back-to-top-btn:hover {
+            background-color: #333333;
+            transform: translateY(-2px);
+        }
+
+        .back-to-top-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        .floating-whatsapp-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .whatsapp-tooltip {
+            position: absolute;
+            right: calc(100% + 12px);
+            background-color: #121212;
+            color: #ffffff;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            padding: 0.5rem 0.85rem;
+            border-radius: 20px;
+            white-space: nowrap;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateX(10px);
+            transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+            pointer-events: none;
+        }
+
+        .whatsapp-tooltip::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            right: -5px;
+            transform: translateY(-50%);
+            border-width: 5px 0 5px 5px;
+            border-style: solid;
+            border-color: transparent transparent transparent #121212;
+        }
+
+        .floating-whatsapp-wrapper:hover .whatsapp-tooltip {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(0);
+        }
+
+        .floating-whatsapp {
+            width: 60px;
+            height: 60px;
+            background-color: #25d366;
+            color: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+            transition: transform 0.3s ease, background-color 0.3s ease;
+            animation: pulse-ring 2s infinite ease-out;
+            flex-shrink: 0;
+        }
+
+        .floating-whatsapp:hover {
+            background-color: #1da851;
+            transform: scale(1.08);
+        }
+
+        .floating-whatsapp svg {
+            width: 32px;
+            height: 32px;
+            fill: currentColor;
+        }
+
+        @keyframes pulse-ring {
+            0% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 16px rgba(37, 211, 102, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            :root {
+                --header-height: 52px;
+            }
+
+            header {
+                padding: 0.5rem 5%;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .header-right .cta-btn {
+                display: none;
+            }
+
+            nav {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 75%;
+                max-width: 320px;
+                height: 100vh;
+                background-color: var(--bg-cream);
+                flex-direction: column;
+                justify-content: flex-start;
+                align-items: flex-start;
+                padding: 5rem 2rem 2rem 2.5rem;
+                gap: 1.5rem;
+                box-shadow: -4px 0 20px rgba(0, 0, 0, 0.15);
+                transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+                z-index: 101;
+            }
+
+            nav.is-open {
+                right: 0;
+            }
+
+            nav a {
+                font-size: 1.15rem;
+                font-weight: 600;
+                width: 100%;
+                padding-bottom: 0.5rem;
+                border-bottom: 1px solid var(--border-color);
+            }
+
+            nav a.active-link::after {
+                display: none;
+            }
+
+            nav a.active-link {
+                border-bottom: 2px solid var(--text-dark);
+            }
+
+            nav .mobile-cta {
+                display: inline-flex !important;
+                margin-top: 1rem;
+                width: 100%;
+                justify-content: center;
+                border: none;
+            }
+
+            .faq-question {
+                font-size: 1.05rem;
+                padding: 1.3rem 0;
+            }
+
+            .footer-bottom-row {
+                flex-direction: column-reverse;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+        }
+
+        nav .mobile-cta {
+            display: none;
+        }
+
+        @media (max-width: 480px) {
+            .floating-actions-container {
+                bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+                right: 1.25rem;
+                gap: 0.5rem;
+            }
+
+            .back-to-top-btn {
+                width: 40px;
+                height: 40px;
+            }
+
+            .back-to-top-btn svg {
+                width: 18px;
+                height: 18px;
+            }
+
+            .floating-whatsapp {
+                width: 52px;
+                height: 52px;
+            }
+
+            .floating-whatsapp svg {
+                width: 28px;
+                height: 28px;
+            }
+
+            .whatsapp-tooltip {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Intro Video Splash Screen -->
+    <div id="introVideoOverlay" class="intro-overlay">
+        <video 
+            id="introVideo" 
+            autoplay 
+            muted 
+            playsinline 
+            webkit-playsinline 
+            x5-playsinline
+            preload="auto"
+            disablePictureInPicture
+            src="https://files.catbox.moe/5wjlsp.mp4">
+            <source src="https://files.catbox.moe/5wjlsp.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <button type="button" class="skip-intro-btn" id="skipIntroBtn">Skip Intro ↗</button>
+    </div>
+
+    <header id="siteHeader">
+        <div class="header-left">
+            <a href="#" class="logo-badge" aria-label="SANAGALAS home">
+                <img src="https://media.licdn.com/dms/image/v2/D4D0BAQEDJztIiLZXvg/company-logo_200_200/B4DaDiZWYTHMAE-/0/1790504691536/alpha_omega_consultancy_services_logo?e=1796256000&v=beta&t=sLO6GCUEX8BxpQtWx4T7-gB0AHK6YCENyIsRzn3qabc" alt="Alpha Omega Consultancy Services logo">
+                <span class="header-brand-name">SANAGALAS</span>
+            </a>
+        </div>
+
+        <div class="header-right">
+            <nav id="navMenu">
+                <a href="#about">About</a>
+                <a href="#services">Services</a>
+                <a href="#clients">Clients</a>
+                <a href="#testimonials">Testimonials</a>
+                <a href="#team">Team</a>
+                <a href="#faq">FAQ</a>
+                <a href="#contact">Contact</a>
+                <a href="#contact" class="cta-btn mobile-cta">Partner with us ↗</a>
+            </nav>
+            <a href="#contact" class="cta-btn">Partner with us ↗</a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <div class="menu-backdrop" id="menuBackdrop" aria-hidden="true"></div>
+
+    <section class="hero scroll-anim anim-hero cursor-react-1">
+        <div class="hero-inner">
+            <div class="tagline">PEOPLE · PURPOSE · PROGRESS</div>
+            <h1>Connecting talent, education & opportunity</h1>
+            <p>We help employers find the right people, help candidates show their strengths, and connect universities with overseas education consultants.</p>
+            
+            <div class="hero-actions">
+                <a href="#contact" class="hero-cta-btn">Partner with us ↗</a>
+                <a href="#services" class="hero-outline-btn">Explore our services ↓</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 1. ABOUT -->
+    <section id="about" class="section scroll-anim anim-about cursor-react-2">
+        <div class="section-header">01 / ABOUT US</div>
+        <h1>Built around people. Growing through partnership</h1>
+        <p style="margin-top: 1.5rem; color: var(--text-muted); max-width: 800px; font-size: 1.1rem;">
+            SANAGALAS brings employers, job seekers, universities and overseas education consultants into a more connected conversation. What began as a vision in 2022 became a business on 27 March 2024. Formerly Alpha Omega Consultancy Services, the company began by supporting SMEs with recruitment and staff augmentation.
+        </p>
+        <p style="margin-top: 1rem; color: var(--text-muted); max-width: 800px; font-size: 1.1rem;">
+            As we listened to candidates and international students, we saw how much the right guidance can matter. Coaching became part of our work, alongside growing B2B collaborations with universities in Europe and Thailand.
+        </p>
+
+        <div class="story-grid">
+            <div class="story-card">
+                <span>2022</span>
+                <h3>The vision began</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">An idea taken shape around connecting companies with the right talent.</p>
+            </div>
+            <div class="story-card">
+                <span>27 MAR 2024</span>
+                <h3>Services launch</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">Started with Recruitment and Staff Augmentation for SMEs across the globe.</p>
+            </div>
+            <div class="story-card">
+                <span>TODAY</span>
+                <h3>A wider network</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">Along with Recruitment, We are also into Career coaching and international student recruitment for partnered universities.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. SERVICES -->
+    <section id="services" class="section scroll-anim anim-services cursor-react-3">
+        <div class="section-header">02 / SERVICES</div>
+        <h1>Our Services</h1>
+        <p style="color: var(--text-muted); margin-top: 0.5rem;">Different goals. One people-first approach. Explore how we can work together.</p>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <div>
+                    <h3>Hiring & staff augmentation</h3>
+                    <p>Find candidates for permanent and contract roles through specialised recruitment and staff augmentation, with a cost-conscious approach for growing teams.</p>
+                </div>
+                <a href="#contact" class="cta-btn">Discuss your hiring needs ↗</a>
+            </div>
+            <div class="service-card">
+                <div>
+                    <h3>Career coaching</h3>
+                    <p>Build a clearer job-search approach, prepare for interviews and learn to communicate your strengths with confidence.</p>
+                </div>
+                <a href="#contact" class="cta-btn">Enquire about coaching ↗</a>
+            </div>
+            <div class="service-card">
+                <div>
+                    <h3>International student recruitment</h3>
+                    <p>Connect universities and overseas education consultants, discuss commission arrangements directly, and support international students with free coaching.</p>
+                </div>
+                <a href="#contact" class="cta-btn">Become a partner ↗</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. CLIENTS & PARTNERS -->
+    <section id="clients" class="section scroll-anim anim-clients cursor-react-4">
+        <div class="section-header">03 / CLIENTS & PARTNERS</div>
+        <h1>Clients & Global Academic Partners</h1>
+        <p style="color: var(--text-muted); margin-top: 0.5rem; max-width: 750px;">
+            We maintain trusted partnerships across technology leaders, executive staffing firms, and renowned European universities. Discover our featured clients below or explore the full partner directory.
+        </p>
+
+        <div class="clients-grid">
+            <a href="https://www.navisoftech.com/" target="_blank" rel="noopener noreferrer" class="client-card" title="Visit Navisoftech">
+                <div class="client-banner-container">
+                    <img class="client-banner-img" src="https://www.navisoftech.com/images/logo.jpg" alt="Navisoftech Logo" referrerpolicy="no-referrer">
+                </div>
+                <div class="client-info-wrapper">
+                    <div class="client-meta">
+                        <h3>Navisoftech</h3>
+                        <p>IT Solutions & Digital Transformation</p>
+                    </div>
+                    <span class="client-redirect-arrow">↗</span>
+                </div>
+            </a>
+
+            <a href="https://getmanup.co/" target="_blank" rel="noopener noreferrer" class="client-card" title="Visit GetManUp">
+                <div class="client-banner-container">
+                    <img class="client-banner-img" src="https://getmanup.co/images/logo.png" alt="GetManUp Logo" referrerpolicy="no-referrer">
+                </div>
+                <div class="client-info-wrapper">
+                    <div class="client-meta">
+                        <h3>GetManUp</h3>
+                        <p>Men's Health & Wellness Platform</p>
+                    </div>
+                    <span class="client-redirect-arrow">↗</span>
+                </div>
+            </a>
+
+            <a href="https://buyuma.com/" target="_blank" rel="noopener noreferrer" class="client-card" title="Visit BUYUMA">
+                <div class="client-banner-container">
+                    <img class="client-banner-img" src="https://media.licdn.com/dms/image/v2/D4D0BAQHh8vimzqfq8A/company-logo_200_200/company-logo_200_200/0/1704618655582/buyuma_logo?e=1796256000&v=beta&t=9FAfoNBdr5HhsfWC0Juk14piLem9spmHvj3_nLJ5NQ0" alt="BUYUMA Logo" referrerpolicy="no-referrer">
+                </div>
+                <div class="client-info-wrapper">
+                    <div class="client-meta">
+                        <h3>BUYUMA</h3>
+                        <p>Staffing & Business Consulting</p>
+                    </div>
+                    <span class="client-redirect-arrow">↗</span>
+                </div>
+            </a>
+
+            <a href="https://www.albertschool.com/en/" target="_blank" rel="noopener noreferrer" class="client-card" title="Visit Albert School">
+                <div class="client-banner-container">
+                    <img class="client-banner-img" src="https://media.licdn.com/dms/image/v2/D4E0BAQH7lNkkQMeIsA/company-logo_200_200/company-logo_200_200/0/1732102060940/albertschool_logo?e=1796256000&v=beta&t=OR2lUIOmXzmy5l3jmUopKBgvvPqN0OUds3O5NfPuBho" alt="Albert School Logo" referrerpolicy="no-referrer">
+                </div>
+                <div class="client-info-wrapper">
+                    <div class="client-meta">
+                        <h3>Albert School</h3>
+                        <p>Business & Data School · Paris</p>
+                    </div>
+                    <span class="client-redirect-arrow">↗</span>
+                </div>
+            </a>
+
+            <a href="https://www.bi.no/en/study-search/?Level=Bachelor&Level=Master" target="_blank" rel="noopener noreferrer" class="client-card" title="Visit BI Norwegian Business School">
+                <div class="client-banner-container">
+                    <img class="client-banner-img" src="https://media.licdn.com/dms/image/v2/D4E0BAQG3bPPId2L7iQ/company-logo_200_200/B4EZ_G5WyuGoAE-/0/1785748352592/bi_norwegian_business_school_logo?e=1796256000&v=beta&t=fYQwBWn2gw7ETwMreLVOUAIkU2w_3fnzSgjaQKewsqk" alt="BI Norwegian Business School Logo" referrerpolicy="no-referrer">
+                </div>
+                <div class="client-info-wrapper">
+                    <div class="client-meta">
+                        <h3>BI Norwegian Business School</h3>
+                        <p>Triple-Accredited School · Norway</p>
+                    </div>
+                    <span class="client-redirect-arrow">↗</span>
+                </div>
+            </a>
+
+            <a href="https://www.gsom.polimi.it/programmi" target="_blank" rel="noopener noreferrer" class="client-card" title="Visit POLIMI Graduate School of Management">
+                <div class="client-banner-container">
+                    <img class="client-banner-img" src="https://edge.sitecorecloud.io/politecnicod657-polimi-prod-15a5/media/Project/Polimi/Polimi-WebPortal/Header/logo-mip.svg?iar=0" alt="POLIMI GSOM Logo" referrerpolicy="no-referrer">
+                </div>
+                <div class="client-info-wrapper">
+                    <div class="client-meta">
+                        <h3>POLIMI GSOM</h3>
+                        <p>Politecnico di Milano · Italy</p>
+                    </div>
+                    <span class="client-redirect-arrow">↗</span>
+                </div>
+            </a>
+        </div>
+
+        <div class="explore-clients-btn-wrapper">
+            <button type="button" class="explore-clients-btn" id="openClientsDirectoryBtn">
+                Explore All Global Partners & Collaborations ↗
+            </button>
+        </div>
+    </section>
+
+    <!-- Fullscreen Directory Page -->
+    <div class="clients-page-overlay" id="clientsPageOverlay" aria-modal="true" role="dialog" aria-label="Our Clients & Partners Directory">
+        <div class="clients-page-container">
+            <div class="clients-page-header">
+                <div>
+                    <span style="font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase; color: #777; font-weight: 700;">SANAGALAS DIRECTORY</span>
+                    <h1 style="font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 800; margin-top: 0.5rem; letter-spacing: -0.02em;">All Global Clients & University Partners</h1>
+                    <p style="color: var(--text-muted); font-size: 1.05rem; margin-top: 0.5rem; max-width: 750px;">
+                        Browse our complete network of institutional collaborations and industry clients. Click any card to visit their official site or admissions program page.
+                    </p>
+                </div>
+                <button type="button" class="clients-page-back-btn" id="closeClientsDirectoryBtn">
+                    ← Back to SANAGALAS
+                </button>
+            </div>
+
+            <div class="faq-search-wrapper" style="max-width: 100%; margin-bottom: 2.5rem;">
+                <svg class="faq-search-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 14z"/>
+                </svg>
+                <input type="text" id="partnerSearchInput" class="faq-search-input" placeholder="Search partners by name, country, or focus area..." aria-label="Search partner directory">
+            </div>
+
+            <div class="clients-grid" id="fullClientsGrid">
+                <a href="https://www.navisoftech.com/" target="_blank" rel="noopener noreferrer" class="client-card">
+                    <div class="client-banner-container">
+                        <img class="client-banner-img" src="https://www.navisoftech.com/images/logo.jpg" alt="Navisoftech Logo" referrerpolicy="no-referrer">
+                    </div>
+                    <div class="client-info-wrapper">
+                        <div class="client-meta">
+                            <h3>Navisoftech</h3>
+                            <p>IT Solutions & Digital Transformation</p>
+                        </div>
+                        <span class="client-redirect-arrow">↗</span>
+                    </div>
+                </a>
+
+                <a href="https://getmanup.co/" target="_blank" rel="noopener noreferrer" class="client-card">
+                    <div class="client-banner-container">
+                        <img class="client-banner-img" src="https://getmanup.co/images/logo.png" alt="GetManUp Logo" referrerpolicy="no-referrer">
+                    </div>
+                    <div class="client-info-wrapper">
+                        <div class="client-meta">
+                            <h3>GetManUp</h3>
+                            <p>Men's Health & Wellness Platform</p>
+                        </div>
+                        <span class="client-redirect-arrow">↗</span>
+                    </div>
+                </a>
+
+                <a href="https://buyuma.com/" target="_blank" rel="noopener noreferrer" class="client-card">
+                    <div class="client-banner-container">
+                        <img class="client-banner-img" src="https://media.licdn.com/dms/image/v2/D4D0BAQHh8vimzqfq8A/company-logo_200_200/company-logo_200_200/0/1704618655582/buyuma_logo?e=1796256000&v=beta&t=9FAfoNBdr5HhsfWC0Juk14piLem9spmHvj3_nLJ5NQ0" alt="BUYUMA Logo" referrerpolicy="no-referrer">
+                    </div>
+                    <div class="client-info-wrapper">
+                        <div class="client-meta">
+                            <h3>BUYUMA</h3>
+                            <p>Staffing & Business Consulting</p>
+                        </div>
+                        <span class="client-redirect-arrow">↗</span>
+                    </div>
+                </a>
+
+                <a href="https://www.albertschool.com/en/" target="_blank" rel="noopener noreferrer" class="client-card">
+                    <div class="client-banner-container">
+                        <img class="client-banner-img" src="https://media.licdn.com/dms/image/v2/D4E0BAQH7lNkkQMeIsA/company-logo_200_200/company-logo_200_200/0/1732102060940/albertschool_logo?e=1796256000&v=beta&t=OR2lUIOmXzmy5l3jmUopKBgvvPqN0OUds3O5NfPuBho" alt="Albert School Logo" referrerpolicy="no-referrer">
+                    </div>
+                    <div class="client-info-wrapper">
+                        <div class="client-meta">
+                            <h3>Albert School</h3>
+                            <p>Business & Data School · Paris, France</p>
+                        </div>
+                        <span class="client-redirect-arrow">↗</span>
+                    </div>
+                </a>
+
+                <a href="https://www.arteveldehogeschool.be/en/programmes?sort_by=title&s=&category%5B38%5D=38&category%5B41%5D=41&programme-type%5B227%5D=227" target="_blank" rel="noopener noreferrer" class="client-card">
+                    <div class="client-banner-container">
+                        <img class="client-banner-img" src="https://ahscdn.be/themes/custom/calibr8_easytheme/logo-en.svg" alt="Arteveldehogeschool Logo" referrerpolicy="no-referrer">
+                    </div>
+                    <div class="client-info-wrapper">
+                        <div class="client-meta">
+                            <h3>Arteveldehogeschool</h3>
+                            <p>Applied Sciences & Arts · Ghent, Belgium</p>
+                        </div>
+                        <span class="client-redirect-arrow">↗</span>
+                    </div>
+                </a>
+
+                <a href="https://www.bi.no/en/study-search/?Level=Bachelor&Level=Master" target="_blank" rel="noopener noreferrer" class="client-card">
+                    <div class="client-banner-container">
+                        <img class="client-banner-img" src="https://media.licdn.com/dms/image/v2/D4E0BAQG3bPPId2L7iQ/company-logo_200_200/B4EZ_G5WyuGoAE-/0/1785748352592/bi_norwegian_business_school_logo?e=1796256000&v=beta&t=fYQwBWn2gw7ETwMreLVOUAIkU2w_3fnzSgjaQKewsqk" alt="BI Norwegian Business School Logo" referrerpolicy="no-referrer">
+                    </div>
+                    <div class="client-info-wrapper">
+                        <div class="client-meta">
+                            <h3>BI Norwegian Business School</h3>
+                            <p>Triple-Accredited Business School · Norway</p>
+                        </div>
+                        <span class="client-redirect-arrow">↗</span>
+                    </div>
+                </a>
+
+                <a href="https://www.uni-corvinus.hu/post/landing-page/start-here/?lang=en#bachelors" target="_blank" rel="noopener noreferrer" class="client-card">
+                    <div class="client-banner-container">
+                        <img class="client-banner-img" src="https://www.uni-corvinus.hu/contents/themes/corvinus-theme/library/img/corvinus_logo_2024_en.svg" alt="Corvinus University Logo" referrerpolicy="no-referrer">
+                    </div>
+                    <div class="client-info-wrapper">
+                        <div class="client-meta">
+                            <h3>Corvinus University</h3>
+                            <p>Economics & Business · Budapest, Hungary</p>
+                        </div>
+                        <span class="client-redirect-arrow">↗</span>
+                    </div>
+                </a>
+
+                <a href="https://www.ebs.edu/ebs-business-school#c254" target="_blank" rel="noopener noreferrer" class="client-card">
+                    <div class="client-banner-container">
+                        <img class="client-banner-img" src="https://files.catbox.moe/cap4ab.jpg" alt="EBS Business School Logo" referrerpolicy="no-referrer">
+                    </div>
+                    <div class="client-info-wrapper">
+                        <div class="client-meta">
+                            <h3>EBS Business School</h3>
+                            <p>Premier Business & Law · Oestrich-Winkel, Germany</p>
+                        </div>
+                        <span class="client-redirect-arrow">↗</span>
+                    </div>
+                </a>
+
+                <a href="https://www.esic.edu/university" target="_blank" rel="noopener noreferrer" class="client-card">
+                    <div class="client-banner-container dark-box">
+                        <img class="client-banner-img" src="https://www.esic.edu/themes/esic/images/university/logo_university_blanco.svg" alt="ESIC University Logo" referrerpolicy="no-referrer">
+                    </div>
+                    <div class="client-info-wrapper">
+                        <div class="client-meta">
+                            <h3>ESIC University</h3>
+                            <p>Business, Marketing & Tech · Madrid, Spain</p>
+                        </div>
+                        <span class="client-redirect-arrow">↗</span>
+                    </div>
+                </a>
+
+                <a href="https://www.essca.eu/programmes/formation-initiale/" target="_blank" rel="noopener noreferrer" class="client-card">
+                    <div class="client-banner-container">
+                        <img class="client-banner-img" src="https://files.catbox.moe/d0mc0r.jpg" alt="ESSCA Logo" referrerpolicy="no-referrer">
+                    </div>
+                    <div class="client-info-wrapper">
+                        <div class="client-meta">
+                            <h3>ESSCA Management</h3>
+                            <p>Grande École Business School · Angers, France</p>
+                        </div>
+                        <span class="client-redirect-arrow">↗</span>
+                    </div>
+                </a>
+
+                <a href="https://apply.nje.hu/courses/search/id/63646-umln0c" target="_blank" rel="noopener noreferrer" class="client-card">
+                    <div class="client-banner-container">
+                        <img class="client-banner-img" src="https://media.licdn.com/dms/image/v2/C4D0BAQHoy5P_f41tFw/company-logo_200_200/company-logo_200_200/0/1652467977645?e=1796256000&v=beta&t=NZgzbIaQx-NH_wGRYeb2eTUImNuHT9LeaOL32KM5Vkk" alt="John von Neumann University Logo" referrerpolicy="no-referrer">
+                    </div>
+                    <div class="client-info-wrapper">
+                        <div class="client-meta">
+                            <h3>John von Neumann Univ.</h3>
+                            <p>Engineering & IT Studies · Kecskemét, Hungary</p>
+                        </div>
+                        <span class="client-redirect-arrow">↗</span>
+                    </div>
+                </a>
+
+                <a href="https://www.macromedia-fachhochschule.de/de/lp/bachelor-fil/?mrasn=1" target="_blank" rel="noopener noreferrer" class="client-card">
+                    <div class="client-banner-container dark-box">
+                        <img class="client-banner-img" src="https://www.macromedia-fachhochschule.de/wp-content/themes/macromedia/dist/img/logos/hs-logo-white.svg" alt="Macromedia University Logo" referrerpolicy="no-referrer">
+                    </div>
+                    <div class="client-info-wrapper">
+                        <div class="client-meta">
+                            <h3>Macromedia University</h3>
+                            <p>Media, Management & Design · Germany</p>
+                        </div>
+                        <span class="client-redirect-arrow">↗</span>
+                    </div>
+                </a>
+
+                <a href="https://www.mediadesign.de/de/bachelor" target="_blank" rel="noopener noreferrer" class="client-card">
+                    <div class="client-banner-container">
+                        <img class="client-banner-img" src="https://www.mediadesign.de/sites/default/files/mediadesign/MDH_EN__header_v2.png" alt="Mediadesign University Logo" referrerpolicy="no-referrer">
+                    </div>
+                    <div class="client-info-wrapper">
+                        <div class="client-meta">
+                            <h3>Mediadesign University</h3>
+                            <p>Game Design, Media & Tech · Berlin, Germany</p>
+                        </div>
+                        <span class="client-redirect-arrow">↗</span>
+                    </div>
+                </a>
+
+                <a href="https://uni-munich.de/" target="_blank" rel="noopener noreferrer" class="client-card">
+                    <div class="client-banner-container">
+                        <img class="client-banner-img" src="https://uni-munich.de/wp-content/themes/Mudt_new/images/MUDT_logo.svg" alt="New European College Logo" referrerpolicy="no-referrer">
+                    </div>
+                    <div class="client-info-wrapper">
+                        <div class="client-meta">
+                            <h3>New European College</h3>
+                            <p>International Business School · Munich, Germany</p>
+                        </div>
+                        <span class="client-redirect-arrow">↗</span>
+                    </div>
+                </a>
+
+                <a href="https://www.nithh.org/your-mba-in-technology-management" target="_blank" rel="noopener noreferrer" class="client-card">
+                    <div class="client-banner-container">
+                        <img class="client-banner-img" src="https://www.nithh.org/hubfs/Logos/NIT_TUHH_Kombi_4C.svg" alt="NIT Hamburg Logo" referrerpolicy="no-referrer">
+                    </div>
+                    <div class="client-info-wrapper">
+                        <div class="client-meta">
+                            <h3>NIT Northern Institute</h3>
+                            <p>Technology Management MBA · Hamburg, Germany</p>
+                        </div>
+                        <span class="client-redirect-arrow">↗</span>
+                    </div>
+                </a>
+
+                <a href="https://www.gsom.polimi.it/programmi" target="_blank" rel="noopener noreferrer" class="client-card">
+                    <div class="client-banner-container">
+                        <img class="client-banner-img" src="https://edge.sitecorecloud.io/politecnicod657-polimi-prod-15a5/media/Project/Polimi/Polimi-WebPortal/Header/logo-mip.svg?iar=0" alt="POLIMI GSOM Logo" referrerpolicy="no-referrer">
+                    </div>
+                    <div class="client-info-wrapper">
+                        <div class="client-meta">
+                            <h3>POLIMI GSOM</h3>
+                            <p>Politecnico di Milano · Milan, Italy</p>
+                        </div>
+                        <span class="client-redirect-arrow">↗</span>
+                    </div>
+                </a>
+
+                <a href="https://www.pontsbschool.com/mba-masters" target="_blank" rel="noopener noreferrer" class="client-card">
+                    <div class="client-banner-container">
+                        <img class="client-banner-img" src="https://files.catbox.moe/sl5xvw.jpg" alt="École des Ponts Logo" referrerpolicy="no-referrer">
+                    </div>
+                    <div class="client-info-wrapper">
+                        <div class="client-meta">
+                            <h3>Ponts Business School</h3>
+                            <p>Executive MBA & Masters · Paris, France</p>
+                        </div>
+                        <span class="client-redirect-arrow">↗</span>
+                    </div>
+                </a>
+
+                <a href="https://www.pbs.up.pt/programas/?programa-duracao%5B%5D=790&programa-idioma%5B%5D=17&programa-type-initial%5B%5D=13&programa-type-initial%5B%5D=14&programa-type-initial%5B%5D=56&programa-type-initial%5B%5D=57&programa-type-initial%5B%5D=67&programa-type-initial%5B%5D=994&programa-type-initial%5B%5D=1087&programa-duracao%5B%5D=790&programa-idioma%5B%5D=17&paged=1" target="_blank" rel="noopener noreferrer" class="client-card">
+                    <div class="client-banner-container">
+                        <img class="client-banner-img" src="https://www.pbs.up.pt/app/uploads/2025/08/PBS-LOGOMARCA-FP3L-VP-POLI-POSITIVO-RGB.svg" alt="Porto Business School Logo" referrerpolicy="no-referrer">
+                    </div>
+                    <div class="client-info-wrapper">
+                        <div class="client-meta">
+                            <h3>Porto Business School</h3>
+                            <p>University of Porto · Porto, Portugal</p>
+                        </div>
+                        <span class="client-redirect-arrow">↗</span>
+                    </div>
+                </a>
+
+                <a href="https://www.ucam.edu/estudios?f=Grado" target="_blank" rel="noopener noreferrer" class="client-card">
+                    <div class="client-banner-container">
+                        <img class="client-banner-img" src="https://files.catbox.moe/jv84t3.jpg" alt="UCAM Universidad Logo" referrerpolicy="no-referrer">
+                    </div>
+                    <div class="client-info-wrapper">
+                        <div class="client-meta">
+                            <h3>UCAM Universidad</h3>
+                            <p>Degree & Masters Programmes · Murcia, Spain</p>
+                        </div>
+                        <span class="client-redirect-arrow">↗</span>
+                    </div>
+                </a>
+
+                <a href="https://www.udit.es/en/" target="_blank" rel="noopener noreferrer" class="client-card">
+                    <div class="client-banner-container">
+                        <img class="client-banner-img" src="https://files.catbox.moe/k9u0lj.jpg" alt="UDIT (ESNE) Logo" referrerpolicy="no-referrer">
+                    </div>
+                    <div class="client-info-wrapper">
+                        <div class="client-meta">
+                            <h3>UDIT University</h3>
+                            <p>Design, Tech & Innovation · Madrid, Spain</p>
+                        </div>
+                        <span class="client-redirect-arrow">↗</span>
+                    </div>
+                </a>
+
+                
+
+                <a href="https://www.wittenborg.eu/bachelor-undergraduate.htm" target="_blank" rel="noopener noreferrer" class="client-card">
+                    <div class="client-banner-container">
+                        <img class="client-banner-img" src="https://www.wittenborg.eu/themes/custom/corporateplus/logo.svg" alt="Wittenborg University Logo" referrerpolicy="no-referrer">
+                    </div>
+                    <div class="client-info-wrapper">
+                        <div class="client-meta">
+                            <h3>Wittenborg University</h3>
+                            <p>Undergraduate & MBA · Apeldoorn, Netherlands</p>
+                        </div>
+                        <span class="client-redirect-arrow">↗</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. TESTIMONIALS -->
+    <section id="testimonials" class="section scroll-anim anim-testimonials cursor-react-5">
+        <div class="section-header">04 / TESTIMONIALS</div>
+        <h1>Trust is built one conversation at a time</h1>
+        <div style="background: var(--card-bg); padding: 3rem; border-radius: 8px; border: 1px solid var(--border-color); margin-top: 2rem;">
+            <p style="font-size: 1.25rem; font-style: italic; margin-bottom: 1rem;">“We're building lasting partnerships through recruitment, coaching, and student support. Client stories will be shared here as they become available and approved for publication.”</p>
+            <span style="font-size: 0.85rem; color: #777; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600;">A NOTE FROM SANAGALAS</span>
+        </div>
+
+        <div class="testimonials-gallery-wrapper">
+            <p class="testimonials-gallery-intro">
+                Authentic moments from our ongoing journey—showcasing real-world collaborative milestones, student mentoring engagements, and verified company reviews.
+            </p>
+            <div class="testimonials-images-grid">
+                <!-- 1 -->
+                <div class="testimony-card-unit">
+                    <div class="testimony-img-container" role="button" tabindex="0" aria-label="Zoom image: Global Candidate Onboarding">
+                        <img src="https://files.catbox.moe/9s8h6z.jpg" alt="Client & Candidate Engagement Milestone" referrerpolicy="no-referrer">
+                    </div>
+                    <div class="testimony-caption-box">
+                        <span class="testimony-caption-title">Global Candidate Onboarding</span>
+                        <span class="testimony-caption-date">Candidate Success</span>
+                    </div>
+                </div>
+
+                <!-- 2 -->
+                <div class="testimony-card-unit">
+                    <div class="testimony-img-container" role="button" tabindex="0" aria-label="Zoom image: Executive Hiring & Verification">
+                        <img src="https://files.catbox.moe/aeapw6.jpg" alt="Recruitment Review & Feedback Exchange" referrerpolicy="no-referrer">
+                    </div>
+                    <div class="testimony-caption-box">
+                        <span class="testimony-caption-title">Executive Hiring & Verification</span>
+                        <span class="testimony-caption-date">Staff Augmentation</span>
+                    </div>
+                </div>
+
+                <!-- 3 -->
+                <div class="testimony-card-unit">
+                    <div class="testimony-img-container" role="button" tabindex="0" aria-label="Zoom image: International Student Advising">
+                        <img src="https://files.catbox.moe/ai6lm2.jpg" alt="Career Mentorship & Academic Guidance" referrerpolicy="no-referrer">
+                    </div>
+                    <div class="testimony-caption-box">
+                        <span class="testimony-caption-title">International Student Advising</span>
+                        <span class="testimony-caption-date">Academic Counseling</span>
+                    </div>
+                </div>
+
+                <!-- 4 -->
+                <div class="testimony-card-unit">
+                    <div class="testimony-img-container" role="button" tabindex="0" aria-label="Zoom image: University Partnership Network">
+                        <img src="https://files.catbox.moe/oeju77.jpg" alt="Strategic Institutional Collaboration" referrerpolicy="no-referrer">
+                    </div>
+                    <div class="testimony-caption-box">
+                        <span class="testimony-caption-title">University Partnership Network</span>
+                        <span class="testimony-caption-date">B2B Institutional Tie-up</span>
+                    </div>
+                </div>
+
+                <!-- 5: Verified Google Review -->
+                <a href="https://maps.app.goo.gl/wbppPLDq15ihMzCJ8" target="_blank" rel="noopener noreferrer" class="testimony-card-unit google-review-card" title="Read verified review on Google Maps">
+                    <div class="google-review-preview">
+                        <div class="google-badge-header">
+                            <svg class="google-icon-svg" viewBox="0 0 24 24">
+                                <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+                                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z"/>
+                                <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.99 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/>
+                                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/>
+                            </svg>
+                            <span style="font-weight: 700; font-size: 0.95rem; color: #333;">Google Review</span>
+                        </div>
+                        <div class="google-review-stars">★★★★★</div>
+                        <p class="google-review-text">
+                            “Outstanding recruitment and career guidance. The team is dedicated, communicative, and delivers real results for both businesses and job seekers.”
+                        </p>
+                        <span class="google-review-link-cta">
+                            Read on Google Maps ↗
+                        </span>
+                    </div>
+                    <div class="testimony-caption-box">
+                        <span class="testimony-caption-title">Verified Google Business Review</span>
+                        <span class="testimony-caption-date">Google Maps · Verified</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonial Zoom Modal -->
+    <div class="img-preview-modal" id="imgPreviewModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Image zoom preview">
+        <button class="img-preview-close-btn" id="closeImgPreviewBtn" aria-label="Close image preview">&times;</button>
+        <div class="img-preview-content" id="imgPreviewContent">
+            <img id="imgPreviewTarget" src="" alt="Zoomed testimonial preview">
+            <div class="img-preview-caption" id="imgPreviewCaption"></div>
+        </div>
+    </div>
+
+    <!-- 5. MEET OUR FOUNDER -->
+    <section id="team" class="section scroll-anim anim-team cursor-react-6">
+        <div class="section-header">05 / OUR TEAM</div>
+        <h1>Meet our founder</h1>
+        
+        <div class="founder-box">
+            <img class="founder-photo" src="https://media.licdn.com/dms/image/v2/D5603AQGAd9G08Y9YbA/profile-displayphoto-scale_400_400/B56Z7Aq7a9HUAg-/0/1781348944242?e=1796256000&v=beta&t=1mj9eyCc0rea6U2KENucOCLb7i3Ec6aANPLeDA9za9o" alt="Reethu Sanagala, founder of SANAGALAS">
+            <div class="founder-details">
+                <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: #777; font-weight: 600;">FOUNDER · SANAGALAS PVT. LTD.</span>
+                <p style="font-size: 1.1rem; color: var(--text-dark);">
+                 A top-notch Recruitment manager for SEA zone turned into a solo woman entrepreneur after identifying the needs and gaps in Recruitment and education industry. Before starting SANAGALAS, Ms. Reethu Sanagala worked at several US and Europe based IT and staffing companies as a Recruiter and then worked in Singapore for 3 years as recruitment manager for South east Asia zone. Some of the companies Reethu previously worked at named BeInCrypto, Solutions and Cross Border Talents. Please check the LinkedIn profile below for more details.
+                </p>
+                <a href="https://www.linkedin.com/in/reethu-sanagala-b9b3971a5/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base%3Bq23k39gzQ6SFMyR0FXXYmA%3D%3D" target="_blank" rel="noopener noreferrer" class="cta-btn">View LinkedIn profile ↗</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. FAQ -->
+    <section id="faq" class="section scroll-anim anim-faq cursor-react-7">
+        <div class="section-header">06 / FAQ</div>
+        <h1>Clear answers to common questions</h1>
+        <p style="color: var(--text-muted); margin-top: 0.5rem; max-width: 700px;">Everything you need to know about our recruitment, career coaching, and international educational collaborations.</p>
+
+        <div class="faq-search-wrapper">
+            <svg class="faq-search-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 14z"/>
+            </svg>
+            <input type="text" id="faqSearchInput" class="faq-search-input" placeholder="Search questions or keywords..." aria-label="Search FAQ questions">
+        </div>
+
+        <div class="faq-list" id="faqList">
+            <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                    <span>What recruitment models does SANAGALAS support?</span>
+                    <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>We provide full-time permanent recruitment as well as flexible staff augmentation solutions tailored primarily for growing SMEs and established enterprises looking for vetted, cost-effective talent.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                    <span>How does career coaching work for individual job seekers?</span>
+                    <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Our coaching sessions are one-on-one and targeted around your unique career trajectory. We refine your CV/portfolio, hone interview communication skills, and build structured, confident job-search roadmaps.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                    <span>How do universities and consultants partner with you?</span>
+                    <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>We act as a collaborative bridge between overseas education consultants and recognized universities across Europe and Thailand, facilitating direct commission frameworks and end-to-end guidance for aspiring international students.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                    <span>How quickly can we initiate a partnership or consultation?</span>
+                    <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>You can connect with us directly via WhatsApp or by submitting the enquiry form below. Our team reviews all incoming requirements promptly and schedules an introductory discovery call within 24 to 48 hours.</p>
+                </div>
+            </div>
+
+            <p class="faq-empty-state" id="faqEmptyState">No matching questions found. Feel free to contact us below directly.</p>
+        </div>
+    </section>
+
+    <!-- 7. CONTACT -->
+    <section id="contact" class="form-section scroll-anim anim-contact cursor-react-1">
+        <div class="form-container">
+            <div class="section-header" style="color: #aaa;">07 / LET'S CONNECT</div>
+            <h1 style="color: #fff;">What could we build together?</h1>
+            <p style="color: #aaa; margin-top: 1rem; max-width: 700px;">Tell us a little about what you need. We welcome conversations with education consultants, employers, job seekers and international students.</p>
+            
+            <div class="contact-cta-wrapper">
+                <a href="https://tally.so/r/pbl8zP" target="_blank" rel="noopener noreferrer" class="registration-form-btn" id="openModalBtn">
+                    Open Registration Form ↗
+                </a>
+                <a class="whatsapp-btn" href="https://wa.me/918919239558?text=Hello%2C%20I%27d%20like%20to%20connect%20with%20SANAGALAS." target="_blank" rel="noopener noreferrer">
+                    Contact us on WhatsApp ↗
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Minimal Clean Footer -->
+    <footer class="clean-minimal-footer">
+        <div class="footer-inner-wrapper">
+            <div class="footer-top-row">
+                <a href="#" class="footer-clean-brand" aria-label="SANAGALAS home">
+                    <img src="https://media.licdn.com/dms/image/v2/D4D0BAQEDJztIiLZXvg/company-logo_200_200/B4DaDiZWYTHMAE-/0/1790504691536/alpha_omega_consultancy_services_logo?e=1796256000&v=beta&t=sLO6GCUEX8BxpQtWx4T7-gB0AHK6YCENyIsRzn3qabc" alt="SANAGALAS Logo">
+                    <span>SANAGALAS</span>
+                </a>
+
+                <div class="footer-social-icons">
+                    <!-- Instagram -->
+                    <a href="https://www.instagram.com/sanagalas.global?obrf=MXdwOGx4b3cyeWZqNA==" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                        </svg>
+                    </a>
+                    <!-- Email -->
+                    <a href="mailto:founder@sanagalas.com" aria-label="Email">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                        </svg>
+                    </a>
+                    <!-- LinkedIn -->
+                    <a href="https://www.linkedin.com/in/reethu-sanagala-b9b3971a5/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-clean-divider"></div>
+
+            <div class="footer-bottom-row">
+                <p>2026 © SANAGALAS.PVT.LTD</p>
+                <div class="footer-nav-links">
+                    <a href="#contact">Contact Us</a>
+                    <a href="#">Terms and Conditions</a>
+                    <a href="#">Privacy Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Dock -->
+    <div class="floating-actions-container">
+        <button id="backToTopBtn" class="back-to-top-btn" aria-label="Scroll back to top" title="Back to top">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 4l-8 8h5v8h6v-8h5z"/>
+            </svg>
+        </button>
+
+        <div class="floating-whatsapp-wrapper">
+            <span class="whatsapp-tooltip">Need help? Chat with us</span>
+            <a href="https://wa.me/918919239558?text=Hello%2C%20I%27d%20like%20to%20connect%20with%20SANAGALAS." class="floating-whatsapp" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.76.46 3.48 1.34 5.01L2 22l5.25-1.38c1.47.8 3.13 1.22 4.79 1.22 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm.01 18.23c-1.5 0-2.97-.4-4.26-1.16l-.31-.18-3.16.83.84-3.08-.2-.32a8.217 8.217 0 0 1-1.26-4.41c0-4.55 3.7-8.25 8.25-8.25 4.54 0 8.24 3.7 8.24 8.25 0 4.55-3.7 8.25-8.24 8.25zm4.52-6.17c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.39-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43s-.56-1.35-.77-1.85c-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.45 1.03 2.62.12.17 1.78 2.71 4.3 3.8.6.26 1.07.41 1.44.53.6.2 1.15.17 1.58.1.49-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.11-.22-.18-.47-.3z"/>
+                </svg>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        const introOverlay = document.getElementById('introVideoOverlay');
+        const introVideo = document.getElementById('introVideo');
+        const skipIntroBtn = document.getElementById('skipIntroBtn');
+
+        function dismissIntro() {
+            if (introOverlay.classList.contains('is-hidden')) return;
+            introOverlay.classList.add('is-hidden');
+            introVideo.pause();
+            if (!clientsPageOverlay.classList.contains('is-active') && !navMenu.classList.contains('is-open')) {
+                document.body.style.overflow = '';
+            }
+        }
+
+        document.body.style.overflow = 'hidden';
+
+        introVideo.muted = true;
+        introVideo.defaultMuted = true;
+
+        function forcePlay() {
+            introVideo.muted = true;
+            const playPromise = introVideo.play();
+            if (playPromise !== undefined) {
+                playPromise.catch((err) => {
+                    console.warn("Mobile autoplay restriction:", err);
+                });
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', forcePlay);
+        window.addEventListener('load', forcePlay);
+        introVideo.addEventListener('loadedmetadata', forcePlay);
+        introVideo.addEventListener('canplay', forcePlay);
+
+        document.addEventListener('touchstart', function userInteractionPlay() {
+            if (introVideo.paused && !introOverlay.classList.contains('is-hidden')) {
+                introVideo.play();
+            }
+            document.removeEventListener('touchstart', userInteractionPlay);
+        }, { passive: true });
+
+        introOverlay.addEventListener('click', (e) => {
+            if (e.target !== skipIntroBtn && introVideo.paused) {
+                introVideo.play();
+            }
+        });
+
+        introVideo.addEventListener('ended', dismissIntro);
+        skipIntroBtn.addEventListener('click', dismissIntro);
+
+        const siteHeader = document.getElementById('siteHeader');
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+        const menuBackdrop = document.getElementById('menuBackdrop');
+        const backToTopBtn = document.getElementById('backToTopBtn');
+        const faqSearchInput = document.getElementById('faqSearchInput');
+        const faqEmptyState = document.getElementById('faqEmptyState');
+        const faqItems = document.querySelectorAll('.faq-item');
+
+        const clientsPageOverlay = document.getElementById('clientsPageOverlay');
+        const openClientsDirectoryBtn = document.getElementById('openClientsDirectoryBtn');
+        const closeClientsDirectoryBtn = document.getElementById('closeClientsDirectoryBtn');
+        const partnerSearchInput = document.getElementById('partnerSearchInput');
+        const fullClientsGrid = document.getElementById('fullClientsGrid');
+
+        const imgPreviewModal = document.getElementById('imgPreviewModal');
+        const imgPreviewTarget = document.getElementById('imgPreviewTarget');
+        const imgPreviewCaption = document.getElementById('imgPreviewCaption');
+        const closeImgPreviewBtn = document.getElementById('closeImgPreviewBtn');
+        const testimonyImgContainers = document.querySelectorAll('.testimony-img-container');
+
+        function openImgPreview(src, alt, captionText) {
+            imgPreviewTarget.src = src;
+            imgPreviewTarget.alt = alt || 'Zoomed testimonial preview';
+            imgPreviewCaption.textContent = captionText || '';
+            imgPreviewModal.classList.add('is-visible');
+            imgPreviewModal.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeImgPreview() {
+            imgPreviewModal.classList.remove('is-visible');
+            imgPreviewModal.setAttribute('aria-hidden', 'true');
+            imgPreviewTarget.src = '';
+            imgPreviewCaption.textContent = '';
+            if (!clientsPageOverlay.classList.contains('is-active')) {
+                document.body.style.overflow = '';
+            }
+        }
+
+        testimonyImgContainers.forEach(container => {
+            const triggerZoom = () => {
+                const img = container.querySelector('img');
+                const card = container.closest('.testimony-card-unit');
+                const captionTitle = card ? card.querySelector('.testimony-caption-title')?.textContent : '';
+                const captionDate = card ? card.querySelector('.testimony-caption-date')?.textContent : '';
+                const fullCaption = captionTitle && captionDate ? `${captionTitle} (${captionDate})` : (captionTitle || captionDate || '');
+                if (img) {
+                    openImgPreview(img.src, img.alt, fullCaption);
+                }
+            };
+
+            container.addEventListener('click', triggerZoom);
+            container.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    triggerZoom();
+                }
+            });
+        });
+
+        closeImgPreviewBtn.addEventListener('click', closeImgPreview);
+
+        imgPreviewModal.addEventListener('click', (e) => {
+            if (e.target === imgPreviewModal || e.target === closeImgPreviewBtn) {
+                closeImgPreview();
+            }
+        });
+
+        function openClientsPage() {
+            clientsPageOverlay.classList.add('is-active');
+            document.body.style.overflow = 'hidden';
+            clientsPageOverlay.scrollTop = 0;
+        }
+
+        function closeClientsPage() {
+            clientsPageOverlay.classList.remove('is-active');
+            document.body.style.overflow = '';
+        }
+
+        openClientsDirectoryBtn.addEventListener('click', openClientsPage);
+        closeClientsDirectoryBtn.addEventListener('click', closeClientsPage);
+
+        partnerSearchInput.addEventListener('input', (e) => {
+            const query = e.target.value.trim().toLowerCase();
+            const cards = fullClientsGrid.querySelectorAll('.client-card');
+
+            cards.forEach(card => {
+                const title = card.querySelector('.client-meta h3').textContent.toLowerCase();
+                const desc = card.querySelector('.client-meta p').textContent.toLowerCase();
+                if (title.includes(query) || desc.includes(query)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.scrollY;
+
+            if (currentScroll > 20) {
+                siteHeader.classList.add('scrolled');
+            } else {
+                siteHeader.classList.remove('scrolled');
+            }
+
+            if (currentScroll > 400) {
+                backToTopBtn.classList.add('is-visible');
+            } else {
+                backToTopBtn.classList.remove('is-visible');
+            }
+        }, { passive: true });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        function closeMenu() {
+            navMenu.classList.remove('is-open');
+            menuToggle.classList.remove('is-active');
+            menuBackdrop.classList.remove('is-active');
+            menuToggle.setAttribute('aria-expanded', 'false');
+            if (introOverlay.classList.contains('is-hidden')) {
+                document.body.style.overflow = '';
+            }
+        }
+
+        menuToggle.addEventListener('click', () => {
+            const isOpen = navMenu.classList.toggle('is-open');
+            menuToggle.classList.toggle('is-active');
+            menuBackdrop.classList.toggle('is-active', isOpen);
+            menuToggle.setAttribute('aria-expanded', isOpen);
+            document.body.style.overflow = isOpen ? 'hidden' : '';
+        });
+
+        menuBackdrop.addEventListener('click', closeMenu);
+
+        navMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', closeMenu);
+        });
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (imgPreviewModal.classList.contains('is-visible')) {
+                    closeImgPreview();
+                } else if (clientsPageOverlay.classList.contains('is-active')) {
+                    closeClientsPage();
+                } else if (navMenu.classList.contains('is-open')) {
+                    closeMenu();
+                }
+            }
+        });
+
+        faqItems.forEach(item => {
+            const questionBtn = item.querySelector('.faq-question');
+            const answer = item.querySelector('.faq-answer');
+
+            questionBtn.addEventListener('click', () => {
+                const isOpen = item.classList.contains('is-open');
+
+                faqItems.forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.classList.remove('is-open');
+                        otherItem.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+                        otherItem.querySelector('.faq-answer').style.maxHeight = null;
+                    }
+                });
+
+                if (isOpen) {
+                    item.classList.remove('is-open');
+                    questionBtn.setAttribute('aria-expanded', 'false');
+                    answer.style.maxHeight = null;
+                } else {
+                    item.classList.add('is-open');
+                    questionBtn.setAttribute('aria-expanded', 'true');
+                    answer.style.maxHeight = answer.scrollHeight + 'px';
+                }
+            });
+        });
+
+        faqSearchInput.addEventListener('input', (e) => {
+            const query = e.target.value.trim().toLowerCase();
+            let matchedCount = 0;
+
+            faqItems.forEach(item => {
+                const questionText = item.querySelector('.faq-question span:first-child').textContent.toLowerCase();
+                const answerText = item.querySelector('.faq-answer p').textContent.toLowerCase();
+                const matches = questionText.includes(query) || answerText.includes(query);
+
+                if (matches) {
+                    item.classList.remove('is-hidden');
+                    matchedCount++;
+                } else {
+                    item.classList.add('is-hidden');
+                    item.classList.remove('is-open');
+                    item.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+                    item.querySelector('.faq-answer').style.maxHeight = null;
+                }
+            });
+
+            if (matchedCount === 0) {
+                faqEmptyState.classList.add('is-visible');
+            } else {
+                faqEmptyState.classList.remove('is-visible');
+            }
+        });
+
+        const navLinks = navMenu.querySelectorAll('a[href^="#"]:not(.cta-btn)');
+        const sections = Array.from(navLinks)
+            .map(link => document.querySelector(link.getAttribute('href')))
+            .filter(Boolean);
+
+        const observerOptions = {
+            root: null,
+            rootMargin: '-20% 0px -65% 0px',
+            threshold: 0
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const currentId = entry.target.getAttribute('id');
+                    navLinks.forEach(link => {
+                        const targetId = link.getAttribute('href').replace('#', '');
+                        if (targetId === currentId) {
+                            link.classList.add('active-link');
+                        } else {
+                            link.classList.remove('active-link');
+                        }
+                    });
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => observer.observe(section));
+
+        /* Smooth Two-Way In/Out Scroll Animation Observer */
+        const scrollAnims = document.querySelectorAll('.scroll-anim');
+        const scrollObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                const el = entry.target;
+                const rect = el.getBoundingClientRect();
+                const windowHeight = window.innerHeight;
+
+                if (rect.top <= windowHeight * 0.85 && rect.bottom >= windowHeight * 0.1) {
+                    el.classList.add('is-visible');
+                    el.classList.remove('is-out-above', 'is-out-below');
+                } else if (rect.top < 0) {
+                    el.classList.remove('is-visible');
+                    el.classList.add('is-out-above');
+                    el.classList.remove('is-out-below');
+                } else {
+                    el.classList.remove('is-visible');
+                    el.classList.remove('is-out-above');
+                    el.classList.add('is-out-below');
+                }
+            });
+        }, {
+            root: null,
+            threshold: [0, 0.05, 0.2, 0.5, 0.8, 1.0]
+        });
+
+        scrollAnims.forEach(el => scrollObserver.observe(el));
+
+        /* Smooth Hardware-Accelerated Cursor Reactivity (Laptop/Desktop Only) */
+        if (window.innerWidth > 1024) {
+            const sec1 = document.querySelector('.cursor-react-1');
+            const sec2 = document.querySelector('.cursor-react-2');
+            const sec3 = document.querySelector('.cursor-react-3');
+            const sec4 = document.querySelector('.cursor-react-4');
+            const sec5 = document.querySelector('.cursor-react-5');
+            const sec6 = document.querySelector('.cursor-react-6');
+            const sec7 = document.querySelector('.cursor-react-7');
+
+            let mouseX = 0, mouseY = 0;
+            let currentX = 0, currentY = 0;
+
+            document.addEventListener('mousemove', (e) => {
+                mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+                mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+            });
+
+            function updateCursorAnimations() {
+                currentX += (mouseX - currentX) * 0.1;
+                currentY += (mouseY - currentY) * 0.1;
+
+                if (sec1) sec1.style.transform = `translate(${currentX * 10}px, ${currentY * 10}px)`;
+                if (sec2) sec2.style.transform = `perspective(1200px) rotateY(${currentX * 4}deg) rotateX(${-currentY * 4}deg) translateY(${currentY * 5}px)`;
+                if (sec3) sec3.style.transform = `translate(${currentY * -8}px, ${currentX * 8}px)`;
+                if (sec4) sec4.style.transform = `scale(${1 + Math.abs(currentX) * 0.02})`;
+                if (sec5) sec5.style.transform = `perspective(1000px) rotateX(${currentY * 6}deg) rotateY(${currentX * 4}deg)`;
+                if (sec6) sec6.style.transform = `skewX(${currentX * 3}deg) translateY(${currentY * 4}px)`;
+                if (sec7) sec7.style.transform = `translate(${currentX * 6}px, ${currentY * 6}px)`;
+
+                requestAnimationFrame(updateCursorAnimations);
+            }
+            requestAnimationFrame(updateCursorAnimations);
+        }
+    </script>
+</body>
+</html>
